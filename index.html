@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Abs & Arms Fitness</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f33;--muted:#a8b4c8;--accent:#61d5a5;--line:#26364f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#09111e 55%);font:16px system-ui,"Noto Sans Telugu",sans-serif;color:#f4f7fb}
+main{max-width:720px;margin:auto;padding:20px 16px 40px}.top{display:flex;align-items:center;gap:12px;margin:8px 0 20px}.logo{width:50px;height:50px;border-radius:16px;background:#183c39;display:grid;place-items:center;font-size:26px}.muted{color:var(--muted)}h1{font-size:23px;margin:0}h2{font-size:19px;margin:0 0 12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}.pill{display:inline-block;padding:5px 10px;border-radius:999px;background:#1d493e;color:#a8f2d1;font-size:12px}.date{font-size:13px;color:var(--muted)}.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-of-type{border-top:0}.exercise strong{display:block}.exercise small{color:var(--muted)}label{display:flex;align-items:flex-start;gap:10px;cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:#61d5a5;margin-top:2px}.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:#092017;font-weight:700;font-size:15px;cursor:pointer}.secondary{background:#253650;color:#eaf2ff}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.progress{height:9px;border-radius:20px;background:#26364f;overflow:hidden;margin:10px 0}.bar{height:100%;background:var(--accent);width:0}.day{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.note{font-size:13px;line-height:1.5;color:var(--muted)}.hidden{display:none}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{flex:1;min-width:100px}.done{color:#9cebc8}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:22px}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">💪</div><div><h1>Abs & Arms Fitness</h1><div class="muted">నీ daily workout companion</div></div></header>
+<section class="card">
+<div class="date" id="today"></div><h2 id="dayTitle" style="margin-top:7px">Today's workout</h2><span class="pill" id="tag"></span>
+<p class="note" id="intro"></p>
+<div id="workout"></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="row"><span class="muted" id="count">0 / 0 completed</span><button class="btn secondary" id="reset">Reset today</button></div>
+</section>
+<section class="card"><h2>Weekly plan</h2><div id="week"></div><p class="note">Abs, Arms రోజుల మధ్య మారుస్తూ, ఆదివారం విశ్రాంతి. ఒక muscle group కి మళ్లీ workout చేసే ముందు కనీసం ఒక recovery day ఉంచు.</p></section>
+<section class="card"><h2>Exercise guide</h2>
+<div class="exercise"><strong>Abs</strong><small>Reverse crunch · Dead bug · Plank · Bird dog</small></div>
+<div class="exercise"><strong>Arms (డంబెల్స్)</strong><small>Biceps curl · Hammer curl · Overhead triceps extension · Wrist curl</small></div>
+<p class="note">మొదట ఒక్కో exercise 8–12 repetitions × 1–2 sets. Plank 15–30 seconds. నెమ్మదిగా, సరైన form తో చేయి. Sharp pain వస్తే ఆపు.</p></section>
+<section class="card"><h2>Install on Android Home Screen</h2><p class="note">ఈ app ను install చేయడానికి ముందుగా దీన్ని HTTPS వెబ్‌సైట్‌లో publish చేయాలి. తర్వాత Chrome లో ఆ website తెరిచి ⋮ → “Install app” లేదా “Add to Home screen” నొక్కు. ఈ ZIP లో అవసరమైన PWA files ఉన్నాయి.</p></section>
+<p class="footer">Consistency + rest + balanced meals. Crash diets అవసరం లేదు.</p>
+</main>
+<script>
+const plans={
+"Abs":{tag:"ABS DAY",intro:"Core strength కోసం సులభంగా, control తో చేయి.",items:[["Reverse crunch","8–12 reps × 1–2 sets"],["Dead bug","ప్రతి వైపు 8–10 reps × 1–2 sets"],["Forearm plank","15–30 seconds × 1–2 sets"],["Bird dog","ప్రతి వైపు 8 reps × 1–2 sets"]]},
+"Arms":{tag:"ARMS DAY",intro:"డంబెల్స్ తేలికగా అనిపించే బరువుతో మొదలుపెట్టు.",items:[["Dumbbell biceps curl","8–12 reps × 1–2 sets"],["Hammer curl","8–12 reps × 1–2 sets"],["Overhead triceps extension","8–12 reps × 1–2 sets"],["Wrist curl","10–12 reps × 1–2 sets"]]},
+"Rest":{tag:"RECOVERY DAY",intro:"ఈ రోజు విశ్రాంతి తీసుకో. ఇష్టమైతే సౌకర్యంగా నడవచ్చు.",items:[["Easy walk (optional)","10–20 minutes"],["Gentle mobility (optional)","5 minutes"]]}
+};
+const schedule=["Abs","Arms","Abs","Arms","Abs","Arms","Rest"];
+const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const teDays=["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
+const now=new Date(), day=now.getDay(), type=schedule[day], plan=plans[type];
+const key="absarms-"+now.toISOString().slice(0,10);
+document.getElementById("today").textContent=teDays[day]+" · "+now.toLocaleDateString();
+document.getElementById("dayTitle").textContent=type==="Rest"?"ఈ రోజు Recovery":type==="Abs"?"ఈ రోజు Abs workout":"ఈ రోజు Arms workout";
+document.getElementById("tag").textContent=plan.tag;
+document.getElementById("intro").textContent=plan.intro;
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+const wrap=document.getElementById("workout");
+plan.items.forEach((it,i)=>{const div=document.createElement("div");div.className="exercise";const label=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!saved[i];const txt=document.createElement("span");txt.innerHTML="<strong></strong><small></small>";txt.querySelector("strong").textContent=it[0];txt.querySelector("small").textContent=it[1];label.append(cb,txt);div.append(label);wrap.append(div);cb.addEventListener("change",()=>{saved[i]=cb.checked;localStorage.setItem(key,JSON.stringify(saved));update()})});
+function update(){const checks=[...wrap.querySelectorAll("input")],n=checks.filter(c=>c.checked).length;document.getElementById("count").textContent=n+" / "+checks.length+" completed";document.getElementById("bar").style.width=(n/checks.length*100)+"%"}
+update();document.getElementById("reset").onclick=()=>{saved={};localStorage.removeItem(key);wrap.querySelectorAll("input").forEach(c=>c.checked=false);update()};
+document.getElementById("week").innerHTML=teDays.map((d,i)=>`<div class="day"><span>${d}</span><strong>${schedule[i]==="Abs"?"Abs":schedule[i]==="Arms"?"Arms":"Rest"}</strong></div>`).join("");
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
+</script></body></html>
